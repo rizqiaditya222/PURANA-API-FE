@@ -1,29 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --color-primary: #0E4D45;
-}
-
+/*
+  Tailwind v4 Inline Theme Tokens
+  --------------------------------
+  Semua warna brand didefinisikan sebagai CSS Custom Properties di dalam
+  blok @theme. Tailwind otomatis mengenerate utilitas seperti:
+  text-orangepurana-light, bg-yellowpurana-darker, border-orangepurana-normal-hover, dll.
+*/
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--color-primary);
+  /* Base (UI) */
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-primary: #0E4D45;
 
-  --font-sans: var(--font-geist-sans, "Inter", sans-serif);
-  --font-mono: var(--font-geist-mono, monospace);
+  /* Orangepurana Scale */
+  --color-orangepurana-light: #f6f0e6;
+  --color-orangepurana-light-hover: #f2e9d9;
+  --color-orangepurana-light-active: #e4d1b0;
+  --color-orangepurana: #a86b00; /* DEFAULT */
+  --color-orangepurana-normal: #a86b00;
+  --color-orangepurana-normal-hover: #976000;
+  --color-orangepurana-normal-active: #865600;
+  --color-orangepurana-dark: #7e5000;
+  --color-orangepurana-dark-hover: #654000;
+  --color-orangepurana-dark-active: #4c3000;
+  --color-orangepurana-darker: #3b2500;
+
+  /* Yellowpurana Scale */
+  --color-yellowpurana-light: #fef9e6;
+  --color-yellowpurana-light-hover: #fef7d9;
+  --color-yellowpurana-light-active: #fdeeb0;
+  --color-yellowpurana: #f8c700; /* DEFAULT */
+  --color-yellowpurana-normal: #f8c700;
+  --color-yellowpurana-normal-hover: #dfb300;
+  --color-yellowpurana-normal-active: #c69f00;
+  --color-yellowpurana-dark: #b59000;
+  --color-yellowpurana-dark-hover: #957700;
+  --color-yellowpurana-dark-active: #705a00;
+  --color-yellowpurana-darker: #574600;
+
+  /* Fonts */
+  --font-sans: var(--font-manrope, "Manrope", system-ui, sans-serif);
+  --font-mono: ui-monospace, "Courier New", monospace;
 }
 
+/* Dark mode overrides */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
   }
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
+  height: 100%;
+  background: var(--color-background);
+  color: var(--color-foreground);
   font-family: var(--font-sans);
 }

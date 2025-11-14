@@ -1,41 +1,38 @@
-/**
- * BUTTON COMPONENT
- * Reusable button component dengan variants
- */
+import React from 'react'
 
-import { ButtonHTMLAttributes, ReactNode } from 'react';
-
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'danger';
-  fullWidth?: boolean;
+interface ButtonProps {
+  children: React.ReactNode;
+  onClick?: () => void;
 }
 
-export default function Button({ 
-  children, 
-  variant = 'primary', 
-  fullWidth = false,
-  className = '', 
-  disabled,
-  ...props 
-}: ButtonProps) {
-  const baseStyles = 'px-4 py-2 rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
-  
-  const variantStyles = {
-    primary: 'bg-primary text-white hover:bg-primary/90 focus:ring-primary',
-    secondary: 'bg-gray-200 text-gray-700 hover:bg-gray-300 focus:ring-gray-500',
-    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
-  };
-
-  const widthStyle = fullWidth ? 'w-full' : '';
-
+export const ButtonA = ({ children, onClick }: ButtonProps) => {
   return (
-    <button
-      className={`${baseStyles} ${variantStyles[variant]} ${widthStyle} ${className}`}
-      disabled={disabled}
-      {...props}
+    <button 
+      onClick={onClick}
+      className='group relative rounded-full px-6 py-3 text-xl font-medium overflow-hidden transition-all duration-300'
     >
-      {children}
+      <span className='absolute inset-0 rounded-full p-0.5 bg-linear-to-b from-yellowpurana-normal to-orangepurana-normal group-hover:p-0 transition-all duration-300'>
+        <span className='flex h-full w-full items-center justify-center rounded-full bg-white group-hover:bg-transparent transition-all duration-300' />
+      </span>
+      <span className='relative bg-linear-to-b from-yellowpurana-normal to-orangepurana-normal bg-clip-text text-transparent group-hover:text-white transition-all duration-300'>
+        {children}
+      </span>
     </button>
-  );
+  )
+}
+
+export const ButtonB = ({ children, onClick }: ButtonProps) => {
+  return (
+    <button 
+      onClick={onClick}
+      className='group relative rounded-full px-6 py-3 text-xl font-medium overflow-hidden transition-all duration-300'
+    >
+      <span className='absolute inset-0 rounded-full p-0 bg-linear-to-b from-yellowpurana-normal to-orangepurana-normal group-hover:p-0.5 transition-all duration-300'>
+        <span className='flex h-full w-full items-center justify-center rounded-full bg-transparent group-hover:bg-white transition-all duration-300' />
+      </span>
+      <span className='relative text-white group-hover:bg-linear-to-b group-hover:from-yellowpurana-normal group-hover:to-orangepurana-normal group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300'>
+        {children}
+      </span>
+    </button>
+  )
 }
